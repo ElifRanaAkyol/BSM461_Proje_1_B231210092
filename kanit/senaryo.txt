@@ -1,0 +1,15 @@
+SENARYO KARTI · grup B231210092 · şablon satis
+────────────────────────────────────────────────────────────────
+Sistem             bir mağaza zinciri
+Ortalama hız       saniyede 3.500 satış/iade/stok olayı
+Tepe yük           en yoğun saatte ortalamanın 4 katı
+Uyarı süresi       akış sorusunun cevabı en geç 30 saniyede çıkmalı
+Geç veri           olayların %15'i en fazla 10 dakika geç gelir
+Kayıp sınırı       sayıma girmeyen (geç kalıp atılan): olayların en fazla %1'i
+Saklama            ham veri 365 gün saklanır
+Servis sorgusu     p99 en fazla 200 ms
+────────────────────────────────────────────────────────────────
+Bu kart sizin sisteminizin GERÇEK koşullarıdır. Ölçek (Z1), Kafka bölüm sayısı ve watermark (Z8),
+servis deposu (Z6) kararlarınızı bu sayılara dayandırın. Kitteki veri bu sistemin bilgisayarınıza
+sığacak kadar küçültülmüş bir örneğidir: hızı --hiz ile siz seçersiniz; geç veri oranı ve gecikmesi
+bu karttaki gibidir. Koşullar birbiriyle çelişebilir — hangisinden ödün verdiğinizi gerekçelendirin.

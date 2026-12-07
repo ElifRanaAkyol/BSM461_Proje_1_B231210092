@@ -1,0 +1,7 @@
+# Atomik yazma deneyi · 2026-12-07 12:12 UTC · kesme: yazma başladıktan 25 s sonra SIGINT (Ctrl+C)
+[önce] delta: 2,989,140 satır okundu · veri dosyası 28 · _temporary dosyası 0 · sürümler: 0:WRITE, 1:WRITE
+[delta] yazma 25. saniyede kesildi (SIGINT; süreç Py4J/Hadoop yığın iziyle sonlandı)
+[sonra] delta: 2,989,140 satır okundu · veri dosyası 170 · _temporary dosyası 0 · sürümler: 0:WRITE, 1:WRITE
+[önce] parquet: 2,989,082 satır okundu · veri dosyası 14 · _temporary dosyası 0
+[parquet] yazma 25. saniyede kesildi (SIGINT; süreç Py4J/Hadoop yığın iziyle sonlandı)
+[sonra] parquet: OKUNAMADI: [UNABLE_TO_INFER_SCHEMA] Unable to infer schema for Parquet. It must be specified manually. · veri dosyası 197 · _temporary dosyası 197

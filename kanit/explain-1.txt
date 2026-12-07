@@ -1,0 +1,116 @@
+# T1 · kategori başına satış, iade ve iade oranı — explain(mode='formatted')
+# kaynak: Delta tablosu s3a://tablolar/satis · boyut: urunler.csv (broadcast)
+
+== Physical Plan ==
+AdaptiveSparkPlan (18)
++- Sort (17)
+   +- Exchange (16)
+      +- Project (15)
+         +- HashAggregate (14)
+            +- Exchange (13)
+               +- HashAggregate (12)
+                  +- Project (11)
+                     +- BroadcastHashJoin Inner BuildRight (10)
+                        :- HashAggregate (6)
+                        :  +- Exchange (5)
+                        :     +- HashAggregate (4)
+                        :        +- Project (3)
+                        :           +- Filter (2)
+                        :              +- Scan parquet  (1)
+                        +- BroadcastExchange (9)
+                           +- Filter (8)
+                              +- Scan csv  (7)
+
+
+(1) Scan parquet 
+Output [5]: [urun_id#3307, adet#3311, birim_fiyat#3312, tur#3313, tarih#3315]
+Batched: true
+Location: PreparedDeltaFileIndex [s3a://tablolar/satis]
+PushedFilters: [In(tur, [iade,satis]), IsNotNull(urun_id)]
+ReadSchema: struct<urun_id:int,adet:int,birim_fiyat:double,tur:string>
+
+(2) Filter
+Input [5]: [urun_id#3307, adet#3311, birim_fiyat#3312, tur#3313, tarih#3315]
+Condition : (tur#3313 IN (satis,iade) AND isnotnull(urun_id#3307))
+
+(3) Project
+Output [4]: [urun_id#3307, adet#3311, birim_fiyat#3312, tur#3313]
+Input [5]: [urun_id#3307, adet#3311, birim_fiyat#3312, tur#3313, tarih#3315]
+
+(4) HashAggregate
+Input [4]: [urun_id#3307, adet#3311, birim_fiyat#3312, tur#3313]
+Keys [1]: [urun_id#3307]
+Functions [3]: [partial_sum(CASE WHEN (tur#3313 = satis) THEN adet#3311 ELSE 0 END), partial_sum(CASE WHEN (tur#3313 = iade) THEN adet#3311 ELSE 0 END), partial_sum(CASE WHEN (tur#3313 = satis) THEN (cast(adet#3311 as double) * birim_fiyat#3312) ELSE 0.0 END)]
+Aggregate Attributes [3]: [sum#3786L, sum#3787L, sum#3788]
+Results [4]: [urun_id#3307, sum#3789L, sum#3790L, sum#3791]
+
+(5) Exchange
+Input [4]: [urun_id#3307, sum#3789L, sum#3790L, sum#3791]
+Arguments: hashpartitioning(urun_id#3307, 8), ENSURE_REQUIREMENTS, [plan_id=2826]
+
+(6) HashAggregate
+Input [4]: [urun_id#3307, sum#3789L, sum#3790L, sum#3791]
+Keys [1]: [urun_id#3307]
+Functions [3]: [sum(CASE WHEN (tur#3313 = satis) THEN adet#3311 ELSE 0 END), sum(CASE WHEN (tur#3313 = iade) THEN adet#3311 ELSE 0 END), sum(CASE WHEN (tur#3313 = satis) THEN (cast(adet#3311 as double) * birim_fiyat#3312) ELSE 0.0 END)]
+Aggregate Attributes [3]: [sum(CASE WHEN (tur#3313 = satis) THEN adet#3311 ELSE 0 END)#3335L, sum(CASE WHEN (tur#3313 = iade) THEN adet#3311 ELSE 0 END)#3337L, sum(CASE WHEN (tur#3313 = satis) THEN (cast(adet#3311 as double) * birim_fiyat#3312) ELSE 0.0 END)#3339]
+Results [4]: [urun_id#3307, sum(CASE WHEN (tur#3313 = satis) THEN adet#3311 ELSE 0 END)#3335L AS satilan_adet#3336L, sum(CASE WHEN (tur#3313 = iade) THEN adet#3311 ELSE 0 END)#3337L AS iade_adet#3338L, sum(CASE WHEN (tur#3313 = satis) THEN (cast(adet#3311 as double) * birim_fiyat#3312) ELSE 0.0 END)#3339 AS ciro#3340]
+
+(7) Scan csv 
+Output [3]: [urun_id#3228, kategori#3229, birim_maliyet#3231]
+Batched: false
+Location: InMemoryFileIndex [s3a://ham/boyut/satis/urunler.csv]
+PushedFilters: [IsNotNull(urun_id)]
+ReadSchema: struct<urun_id:int,kategori:string,birim_maliyet:double>
+
+(8) Filter
+Input [3]: [urun_id#3228, kategori#3229, birim_maliyet#3231]
+Condition : isnotnull(urun_id#3228)
+
+(9) BroadcastExchange
+Input [3]: [urun_id#3228, kategori#3229, birim_maliyet#3231]
+Arguments: HashedRelationBroadcastMode(List(cast(input[0, int, false] as bigint)),false), [plan_id=2829]
+
+(10) BroadcastHashJoin
+Left keys [1]: [urun_id#3307]
+Right keys [1]: [urun_id#3228]
+Join type: Inner
+Join condition: None
+
+(11) Project
+Output [5]: [satilan_adet#3336L, iade_adet#3338L, ciro#3340, kategori#3229, (ciro#3340 - (cast(satilan_adet#3336L as double) * birim_maliyet#3231)) AS brut_kar#3353]
+Input [7]: [urun_id#3307, satilan_adet#3336L, iade_adet#3338L, ciro#3340, urun_id#3228, kategori#3229, birim_maliyet#3231]
+
+(12) HashAggregate
+Input [5]: [satilan_adet#3336L, iade_adet#3338L, ciro#3340, kategori#3229, brut_kar#3353]
+Keys [1]: [kategori#3229]
+Functions [4]: [partial_sum(satilan_adet#3336L), partial_sum(iade_adet#3338L), partial_sum(ciro#3340), partial_sum(brut_kar#3353)]
+Aggregate Attributes [4]: [sum#3778L, sum#3779L, sum#3780, sum#3781]
+Results [5]: [kategori#3229, sum#3782L, sum#3783L, sum#3784, sum#3785]
+
+(13) Exchange
+Input [5]: [kategori#3229, sum#3782L, sum#3783L, sum#3784, sum#3785]
+Arguments: hashpartitioning(kategori#3229, 8), ENSURE_REQUIREMENTS, [plan_id=2834]
+
+(14) HashAggregate
+Input [5]: [kategori#3229, sum#3782L, sum#3783L, sum#3784, sum#3785]
+Keys [1]: [kategori#3229]
+Functions [4]: [sum(satilan_adet#3336L), sum(iade_adet#3338L), sum(ciro#3340), sum(brut_kar#3353)]
+Aggregate Attributes [4]: [sum(satilan_adet#3336L)#3370L, sum(iade_adet#3338L)#3372L, sum(ciro#3340)#3374, sum(brut_kar#3353)#3376]
+Results [5]: [kategori#3229, sum(satilan_adet#3336L)#3370L AS satilan_adet#3371L, sum(iade_adet#3338L)#3372L AS iade_adet#3373L, sum(ciro#3340)#3374 AS ciro#3375, sum(brut_kar#3353)#3376 AS brut_kar#3377]
+
+(15) Project
+Output [6]: [kategori#3229, satilan_adet#3371L, iade_adet#3373L, ciro#3375, brut_kar#3377, (cast(iade_adet#3373L as double) / cast(satilan_adet#3371L as double)) AS iade_orani#3383]
+Input [5]: [kategori#3229, satilan_adet#3371L, iade_adet#3373L, ciro#3375, brut_kar#3377]
+
+(16) Exchange
+Input [6]: [kategori#3229, satilan_adet#3371L, iade_adet#3373L, ciro#3375, brut_kar#3377, iade_orani#3383]
+Arguments: rangepartitioning(iade_orani#3383 DESC NULLS LAST, 8), ENSURE_REQUIREMENTS, [plan_id=2838]
+
+(17) Sort
+Input [6]: [kategori#3229, satilan_adet#3371L, iade_adet#3373L, ciro#3375, brut_kar#3377, iade_orani#3383]
+Arguments: [iade_orani#3383 DESC NULLS LAST], true, 0
+
+(18) AdaptiveSparkPlan
+Output [6]: [kategori#3229, satilan_adet#3371L, iade_adet#3373L, ciro#3375, brut_kar#3377, iade_orani#3383]
+Arguments: isFinalPlan=false
+

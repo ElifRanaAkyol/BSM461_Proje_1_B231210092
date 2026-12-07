@@ -1,0 +1,8 @@
+DESCRIBE HISTORY delta.`s3a://tablolar/satis`
+
+sürüm 1 · 2026-12-07 12:12:42 · WRITE · parametre {'mode': 'Append', 'partitionBy': '[]'} · eklenen satır 58 · eklenen dosya 14
+sürüm 0 · 2026-12-07 12:10:33 · WRITE · parametre {'mode': 'Overwrite', 'partitionBy': '["tarih"]'} · eklenen satır 2989082 · eklenen dosya 14
+
+versionAsOf 0: 2,989,082 satır
+versionAsOf 1: 2,989,140 satır
+stok_girisi satırı: sürüm 0 → 180,009 · son sürüm → 180,067

@@ -1,0 +1,23 @@
+# Yeniden başlatma deneyi · 2026-12-07 12:54:37 UTC · hız 3500 olay/s · 120 s · 50. saniyede SIGKILL
+12:55:58 akış işi SIGKILL ile öldürüldü (çökme)
+12:56:29 akış işi aynı checkpoint ile yeniden başlatıldı
+12:57:14 üretici bitti; 120 s yetişme bekleniyor
+✓ toplam 420.000 olay
+Delta s3a://tablolar/satis_akis_ana: 419239 satır · 419239 tekil olay · 0 çift yazılmış · 10 sürüm (commit)
+  📏 Z8 · yeniden başlatma ana: Delta'daki ham olay = 419239 satır  (tekil 419239 · çift yazılmış 0 · 10 commit)
+{
+ "calisma": "ana",
+ "gonderilen": 420000,
+ "kafka_gelen": 420871,
+ "tekrar_mesaj": 871,
+ "kirli": 763,
+ "beklenen_temiz": 419237,
+ "A2_sayilan": 419239,
+ "A2_girmeyen": -2,
+ "A2_girmeyen_yuzde": -0.0,
+ "A1_sayilan": 419239,
+ "A1_girmeyen": -2,
+ "spark_watermark_atilan": 0,
+ "kritik_urun": 77,
+ "aciklama": "yeniden başlatma deneyi · 50. s'de SIGKILL"
+}

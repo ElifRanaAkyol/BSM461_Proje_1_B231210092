@@ -1,0 +1,11 @@
+calisma,gonderilen,kafka_gelen,tekrar_mesaj,kirli,beklenen_temiz,A2_sayilan,A2_girmeyen,A2_girmeyen_yuzde,A1_sayilan,A1_girmeyen,spark_watermark_atilan,kritik_urun,aciklama
+wm10-gec15,180000,180361,361,305,179695,179695,0,0.0,179695,0,0,95,watermark 10 minutes · geç oranı 0.15 · hız 1000/s · 180 s
+wm10-gec30,180000,180315,315,322,179678,179679,-1,-0.001,179679,-1,0,74,watermark 10 minutes · geç oranı 0.3 · hız 1000/s · 180 s
+wm05-gec15,180000,180361,361,305,179695,167335,12360,6.878,179695,0,12389,94,watermark 5 minutes · geç oranı 0.15 · hız 1000/s · 180 s
+wm05-gec30,180000,180315,315,322,179678,154936,24742,13.77,179679,-1,18793,80,watermark 5 minutes · geç oranı 0.3 · hız 1000/s · 180 s
+wm10-tekrarli,180000,180361,361,305,179695,180056,-361,-0.201,180056,-361,0,96,watermark 10 minutes · geç oranı 0.15 · hız 1000/s · 180 s
+ana,420000,420871,871,763,419237,419239,-2,-0.0,419239,-2,0,77,yeniden başlatma deneyi · 50. s'de SIGKILL
+kirilma-kafka,240000,51100,-188900,81,239919,50919,189000,78.777,50919,189000,0,51,kırılma: Kafka 60 s kapalı
+kirilma-tepe,840000,841754,1754,1447,838553,838556,-3,-0.0,838556,-3,0,57,watermark 10 minutes · geç oranı 0.15 · hız 14000/s · 60 s
+kirilma-kafka,240000,240490,490,431,239569,283249,-43680,-18.233,98843,140726,0,71,kırılma: Kafka 60 s kapalı
+kirilma-kafka,240000,57112,-182888,90,239910,56910,183000,76.279,56910,183000,0,61,kırılma: Kafka 60 s kapalı

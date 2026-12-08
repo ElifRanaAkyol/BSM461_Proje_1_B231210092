@@ -1,0 +1,6 @@
+satislar:0:38402
+satislar:1:100236
+satislar:2:25456
+satislar:3:51450
+satislar:4:74313
+satislar:5:131014

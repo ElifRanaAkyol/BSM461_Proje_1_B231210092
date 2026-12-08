@@ -1,0 +1,32 @@
+# Uyarı gecikmesi: Mongo stok belgelerinde guncelleme − son_varis (son olayın Kafka'ya varışı → sonucun Mongo'ya yazılması)
+# ölçüm zamanı 2026-12-07T13:15:14Z · kaynak: deney veritabanları · her ürünün son güncellemesi
+== satis_wm10-gec15
+ort_ms 6697 · max_ms 10657 · min_ms 550 · belge 500
+negatif stoklu ürün: 16 · şu an kritik: 20 · uyarı belgesi: 95
+[
+  {
+    _id: 138,
+    baslangic_stok: 44,
+    stok: Long('-230')
+  }
+]
+== satis_ana
+ort_ms 3288 · max_ms 10152 · min_ms 2604 · belge 500
+negatif stoklu ürün: 9 · şu an kritik: 10 · uyarı belgesi: 77
+[
+  {
+    _id: 138,
+    baslangic_stok: 44,
+    stok: Long('-190')
+  }
+]
+== satis_kirilma-tepe
+ort_ms 4265 · max_ms 7940 · min_ms 4173 · belge 500
+negatif stoklu ürün: 2 · şu an kritik: 3 · uyarı belgesi: 57
+[
+  {
+    _id: 401,
+    baslangic_stok: 153,
+    stok: Long('-237')
+  }
+]

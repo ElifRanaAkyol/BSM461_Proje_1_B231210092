@@ -1,0 +1,6 @@
+satislar-wm10-gec30:0:16366
+satislar-wm10-gec30:1:42975
+satislar-wm10-gec30:2:10975
+satislar-wm10-gec30:3:22033
+satislar-wm10-gec30:4:31940
+satislar-wm10-gec30:5:56026

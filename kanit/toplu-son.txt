@@ -1,23 +1,16 @@
-﻿ham sat─▒r: 3,000,000   (4.8 s)
+﻿ham satır: 3,000,000   (7.9 s)
 
-Kirli veri say─▒m─▒ (alan ┬À eksik ┬À bo┼ş):
-  olay_zamani  eksik      0   bo┼ş      0
-  siparis_id   eksik    509   bo┼ş    514
-  magaza_id    eksik    504   bo┼ş    456
-  urun_id      eksik    477   bo┼ş    509
-  adet         eksik    548   bo┼ş    533
-  birim_fiyat  eksik    471   bo┼ş    484
-  tur          eksik    482   bo┼ş    485
-  tekrar eden olay (birebir ayn─▒ sat─▒r): 5,911
+Kirli veri sayımı (alan · eksik · boş):
+  olay_zamani  eksik      0   boş      0
+  siparis_id   eksik    509   boş    514
+  magaza_id    eksik    504   boş    456
+  urun_id      eksik    477   boş    509
+  adet         eksik    548   boş    533
+  birim_fiyat  eksik    471   boş    484
+  tur          eksik    482   boş    485
+  tekrar eden olay (birebir aynı satır): 5,911
 
-temiz: 2,990,103 ┬À karantina: 3,986 ┬À fiyat─▒ d├╝zeltilen: 952 ┬À at─▒lan tekrar: 5,911
+temiz: 2,990,103 · karantina: 3,986 · fiyatı düzeltilen: 952 · atılan tekrar: 5,911
 
-Parquet (zstd) yaz─▒ld─▒: s3a://islenmis/satis/ ┬À 15.0 s ┬À 14 dosya ┬À toplam 34.4 MB ┬À ortalama 2.46 MB
-Parquet'ten bir say─▒m (iade) s├╝resi: 1.29 s
-Traceback (most recent call last):
-  File "/kit/is/toplu_is.py", line 149, in <module>
-    yazilacak.write.format("delta").mode("overwrite").partitionBy("tarih").save(TABLO)
-  File "/opt/spark/python/lib/pyspark.zip/pyspark/sql/readwriter.py", line 1463, in save
-  File "/opt/spark/python/lib/py4j-0.10.9.7-src.zip/py4j/java_gateway.py", line 1322, in __call__
-  File "/opt/spark/python/lib/pyspark.zip/pyspark/errors/exceptions/captured.py", line 185, in deco
-pyspark.errors.exceptions.captured.AnalysisException: [DELTA_FAILED_TO_MERGE_FIELDS] Failed to merge fields 'adet' and 'adet'
+Parquet (zstd) yazıldı: s3a://islenmis/satis/ · 17.4 s · 14 dosya · toplam 34.4 MB · ortalama 2.46 MB
+Parquet'ten bir sayım (iade) süresi: 0.93 s

@@ -1,24 +1,24 @@
 ﻿== 1. Ham JSON ==
 dosya: 14   toplam: 460.5 MB   ortalama dosya: 32.9 MB
-JSON sorgu s├╝resi: ortalama 3.20 s   (3.42, 3.09, 3.10)
+JSON sorgu süresi: ortalama 8.04 s   (9.25, 7.40, 7.48)
 
-== 2. Parquet ┬À ├╝├ğ kodek ==
-snappy   dosya: 1  boyut:    72.0 MB  (JSON'un %15.6'i)  yazma: 4.3 s  sorgu: ortalama 0.081 s  (0.079, 0.085, 0.077)  sonu├ğ JSON ile ayn─▒
-zstd     dosya: 1  boyut:    30.6 MB  (JSON'un %6.6'i)  yazma: 4.0 s  sorgu: ortalama 0.098 s  (0.116, 0.095, 0.083)  sonu├ğ JSON ile ayn─▒
-gzip     dosya: 1  boyut:    37.3 MB  (JSON'un %8.1'i)  yazma: 12.8 s  sorgu: ortalama 0.078 s  (0.078, 0.077, 0.080)  sonu├ğ JSON ile ayn─▒
+== 2. Parquet · üç kodek ==
+snappy   dosya: 1  boyut:    72.0 MB  (JSON'un %15.6'i)  yazma: 10.2 s  sorgu: ortalama 0.206 s  (0.185, 0.289, 0.145)  sonuç JSON ile aynı
+zstd     dosya: 1  boyut:    30.6 MB  (JSON'un %6.6'i)  yazma: 10.4 s  sorgu: ortalama 0.184 s  (0.196, 0.156, 0.200)  sonuç JSON ile aynı
+gzip     dosya: 1  boyut:    37.3 MB  (JSON'un %8.1'i)  yazma: 28.5 s  sorgu: ortalama 0.218 s  (0.237, 0.196, 0.223)  sonuç JSON ile aynı
 
-== 3. Sonu├ğ (sorgunun kendisi) ==
+== 3. Sonuç (sorgunun kendisi) ==
   stok_girisi     180,622 olay   22,667,611,810.50 TL
   satis         2,698,726 olay   9,253,347,024.53 TL
   iade            119,685 olay     410,037,709.41 TL
 
-== kanit/olcumler.csv'ye eklenecek sat─▒rlar ==
+== kanit/olcumler.csv'ye eklenecek satırlar ==
 6,Sude,JSON toplam boyut,460.5,MB,1,14 dosya
-6,Sude,JSON ortalama dosya boyutu,32.9,MB,1,s3://ham/satis/tarih=ÔÇĞ
-6,Sude,sorgu s├╝resi JSON (t├╝r ba┼ş─▒na ciro),3.2,s,3,DuckDB ┬À read_json_auto
+6,Sude,JSON ortalama dosya boyutu,32.9,MB,1,s3://ham/satis/tarih=…
+6,Sude,sorgu süresi JSON (tür başına ciro),8.04,s,3,DuckDB · read_json_auto
 6,Sude,Parquet snappy boyut,72.0,MB,1,JSON'un %15.6'i
-6,Sude,sorgu s├╝resi Parquet snappy,0.081,s,3,ayn─▒ sorgu ┬À DuckDB
+6,Sude,sorgu süresi Parquet snappy,0.206,s,3,aynı sorgu · DuckDB
 6,Sude,Parquet zstd boyut,30.6,MB,1,JSON'un %6.6'i
-6,Sude,sorgu s├╝resi Parquet zstd,0.098,s,3,ayn─▒ sorgu ┬À DuckDB
+6,Sude,sorgu süresi Parquet zstd,0.184,s,3,aynı sorgu · DuckDB
 6,Sude,Parquet gzip boyut,37.3,MB,1,JSON'un %8.1'i
-6,Sude,sorgu s├╝resi Parquet gzip,0.078,s,3,ayn─▒ sorgu ┬À DuckDB
+6,Sude,sorgu süresi Parquet gzip,0.218,s,3,aynı sorgu · DuckDB

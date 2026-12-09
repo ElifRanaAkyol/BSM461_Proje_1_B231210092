@@ -22,7 +22,7 @@ Output [5]: [magaza_id#1624, adet#1625, birim_fiyat#1626, tur#1627, tarih#1628]
 Batched: true
 Location: PreparedDeltaFileIndex [s3a://tablolar/satis]
 PushedFilters: [In(tur, [iade,satis]), IsNotNull(magaza_id)]
-ReadSchema: struct<adet:bigint,birim_fiyat:double,magaza_id:bigint,tur:string>
+ReadSchema: struct<magaza_id:int,adet:int,birim_fiyat:double,tur:string>
 
 (2) Filter
 Input [5]: [magaza_id#1624, adet#1625, birim_fiyat#1626, tur#1627, tarih#1628]
@@ -113,7 +113,7 @@ Output [5]: [urun_id#1621, adet#1625, birim_fiyat#1626, tur#1627, tarih#1628]
 Batched: true
 Location: PreparedDeltaFileIndex [s3a://tablolar/satis]
 PushedFilters: [In(tur, [iade,satis]), IsNotNull(urun_id)]
-ReadSchema: struct<adet:bigint,birim_fiyat:double,tur:string,urun_id:bigint>
+ReadSchema: struct<urun_id:int,adet:int,birim_fiyat:double,tur:string>
 
 (2) Filter
 Input [5]: [urun_id#1621, adet#1625, birim_fiyat#1626, tur#1627, tarih#1628]

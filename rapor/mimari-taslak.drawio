@@ -1,0 +1,33 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Mimari taslak" id="mimari">
+    <mxGraphModel dx="1200" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="620" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="baslik" value="BSM461 · Grup B231210092 · Şablon 2 (satış ve stok) · Mimari taslak" style="text;html=1;fontSize=16;fontStyle=1;align=left;" vertex="1" parent="1"><mxGeometry x="40" y="20" width="800" height="30" as="geometry"/></mxCell>
+
+        <mxCell id="kaynak" value="&lt;b&gt;① Olay kaynağı&lt;/b&gt;&lt;br&gt;mağaza kasaları&lt;br&gt;(kitte uretici.py --sablon satis)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1"><mxGeometry x="40" y="100" width="160" height="80" as="geometry"/></mxCell>
+        <mxCell id="toplama" value="&lt;b&gt;② Toplama&lt;/b&gt;&lt;br&gt;Kafka üreticisi + S3 yazıcı&lt;br&gt;(kitte uretici.py içinde)&lt;br&gt;acks=all, idempotent" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1"><mxGeometry x="250" y="100" width="170" height="80" as="geometry"/></mxCell>
+        <mxCell id="kafka" value="&lt;b&gt;③ Günlük / Kuyruk&lt;/b&gt;&lt;br&gt;Kafka 4.0 (KRaft)&lt;br&gt;konu: satislar · anahtar: urun_id&lt;br&gt;bölüm: ?" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="470" y="100" width="180" height="80" as="geometry"/></mxCell>
+        <mxCell id="akis" value="&lt;b&gt;④ Akış işleme&lt;/b&gt;&lt;br&gt;Spark 3.5 Structured Streaming&lt;br&gt;pencere: ? · watermark: ?&lt;br&gt;checkpoint: S3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="700" y="100" width="190" height="80" as="geometry"/></mxCell>
+        <mxCell id="servis" value="&lt;b&gt;⑦ Servis deposu&lt;/b&gt;&lt;br&gt;MongoDB 7 (?)&lt;br&gt;indeks: magaza_id+urun_id (?)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="940" y="100" width="170" height="80" as="geometry"/></mxCell>
+        <mxCell id="sunum" value="&lt;b&gt;⑧ Sunum&lt;/b&gt;&lt;br&gt;Pano: Kibana / R (?)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="1160" y="100" width="160" height="80" as="geometry"/></mxCell>
+
+        <mxCell id="ham" value="&lt;b&gt;⑤ Ham depolama&lt;/b&gt;&lt;br&gt;S3 (SeaweedFS 4.48)&lt;br&gt;s3://ham/satis/tarih=…/ (JSON)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1"><mxGeometry x="470" y="300" width="180" height="80" as="geometry"/></mxCell>
+        <mxCell id="toplu" value="&lt;b&gt;⑥ Toplu işleme&lt;/b&gt;&lt;br&gt;Spark 3.5 + Delta Lake&lt;br&gt;oku → süz → join → topla&lt;br&gt;shuffle: ? · broadcast join: urunler, magazalar (?)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1"><mxGeometry x="700" y="300" width="190" height="80" as="geometry"/></mxCell>
+
+        <mxCell id="o1" value="1 kopya, yeniden deneme" style="endArrow=block;html=1;fontSize=10;" edge="1" parent="1" source="kaynak" target="toplama"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="o2" value="kitte 1 / üretimde 3 kopya&lt;br&gt;sıra: bölüm içinde" style="endArrow=block;html=1;fontSize=10;" edge="1" parent="1" source="toplama" target="kafka"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="o3" value="ofset + checkpoint" style="endArrow=block;html=1;fontSize=10;" edge="1" parent="1" source="kafka" target="akis"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="o4" value="upsert (idempotent)" style="endArrow=block;html=1;fontSize=10;" edge="1" parent="1" source="akis" target="servis"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="o5" style="endArrow=block;html=1;" edge="1" parent="1" source="servis" target="sunum"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="o6" value="ham kopya kuyruğa girmeden&lt;br&gt;doğrudan depoya (14 gün)" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;fontSize=10;" edge="1" parent="1" source="toplama" target="ham"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="335" y="340"/></Array></mxGeometry></mxCell>
+        <mxCell id="o7" style="endArrow=block;html=1;" edge="1" parent="1" source="ham" target="toplu"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="o8" value="Delta MERGE, atomik teslim" style="endArrow=block;html=1;edgeStyle=orthogonalEdgeStyle;fontSize=10;" edge="1" parent="1" source="toplu" target="servis"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1025" y="340"/></Array></mxGeometry></mxCell>
+
+        <mxCell id="yol" value="Üst sıra: sıcak yol (saniyeler, yaklaşık) · Alt sıra: soğuk yol (saatler, kesin, yeniden çalıştırılabilir)" style="text;html=1;fontSize=11;align=left;" vertex="1" parent="1"><mxGeometry x="40" y="420" width="900" height="25" as="geometry"/></mxCell>
+        <mxCell id="not" value="Kit sadeleştirmesi: her bileşen tek düğüm, tek kopya, güvenlik kapalı. &quot;?&quot; = henüz karar verilmedi (Adım 8, 9, 11, 12'de dolacak). Ok etiketlerinin tamamı garanti tablosunda." style="text;html=1;fontSize=11;fontStyle=2;align=left;" vertex="1" parent="1"><mxGeometry x="40" y="450" width="1100" height="30" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

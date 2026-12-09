@@ -1,0 +1,47 @@
+Kırılma deneyi 1 · Kafka durur (K1) · Rana · 9 Aralık 2026
+
+Kurulum: konu satislar (12 bölüm) sıfırlandı; akış işi --sifirla --etiket kirilma;
+üretici --hiz 50 --sure 360 (iki kez çalıştırıldı, ikisi de "✓ toplam 18.000 olay").
+
+Kafka durunca (docker compose stop kafka):
+- Üretici çökmedi. "Disconnected", "Connection refused", "Failed to resolve 'kafka:29092'"
+  uyarıları verdi ama saymaya devam etti: olayları kendi tamponunda tuttu.
+- Akış işi çöktü: "ConfigException: No resolvable bootstrap urls given in bootstrap.servers".
+  Kendiliğinden toparlanmadı.
+  Ekran: kirilma-1-kafka-durdu.png, kirilma-1b-kafka-aciliyor.png
+
+Kafka dönünce (docker compose start kafka):
+- Kafka önce "Connection refused" verdi (açılıyordu), sonra bağlantı kabul etti.
+- Üretici tampondaki olayları teslim etti.
+- Akış işi elle, --sifirla OLMADAN yeniden başlatıldı; checkpoint'ten devam etti.
+  Ekran: kirilma-2-kafka-dondu.png
+
+Sayılar:
+- Gönderilen: 18.000 + 18.000 = 36.000 olay
+- Kafka'daki toplam mesaj: 36.062 (kirilma-offsetler.txt; fazlası üreticinin tekrarları)
+  -> olay kaybı görülmedi
+- İki kez yazılmış pencere: 0 (kirilma-akis.txt)
+- Akış işinin ilerleme günlüğü: 34.511 (çökme anlarında yarıda kalan yığınlar günlüğe yazılmadı)
+- En dolu bölüm: 11 numara, 10.654 mesaj (ortalamanın 3,55 katı) -> sıcak ürün
+
+Sonuç: acks=all + idempotent üretici + checkpoint sayesinde kayıp ve çift yazma yok.
+Zayıf yan: akış işi Kafka kesintisinden sonra elle yeniden başlatılmalı.
+
+----------------------------------------------------------------
+Kırılma deneyi 2 · Tepe yük (K2) · Rana · 9 Aralık 2026
+
+Kurulum: konu sıfırlandı; akış işi --sifirla --etiket tepe;
+üretici --hiz 2000 --sure 120 -> "✓ toplam 220.000 olay" (~1.833 olay/s).
+
+Ne gördük:
+- Yığın başına 12.000–26.700 olay; yığın süresi 4.849–14.530 ms.
+- 36 yığının 13'ü 10.000 ms tetik aralığını aştı ("Current batch is falling behind").
+- İşlenen hız (Σ girdi_satir ÷ Σ sure_ms): ciro 1.784, stok 1.863, sayım 1.976 olay/s.
+- Kayıp yok: Kafka'dan 224.454 okundu (tekrar dahil), watermark ile atılan 0, iki kez yazılmış pencere 0.
+  Ekran: kirilma-3-tepe-yuk.png · Veri: akis-ilerleme.csv (etiket tepe)
+
+Neye bakınca: akis-ilerleme.csv'deki sure_ms ve Spark uyarı satırları.
+
+Gerçek sistemde: kartın tepesi 14.000 olay/s = ölçtüğümüzün ~8 katı.
+İşlem gücünü tepeye göre planla (≥ 8 kat çekirdek), Kafka'yı 16 bölümle aç (⌈14.000/1.784⌉ × 2),
+sıcak ürünün bölümünü izle.

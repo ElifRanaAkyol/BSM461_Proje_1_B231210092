@@ -1,0 +1,54 @@
+﻿kaynak: Parquet (zstd) ┬À toplam sat─▒r: 3,000,000
+
+aday                   farkl─▒  en b├╝y├╝k pay      en dolu├Àort (8 b├Âl├╝m)  karar
+urun_id                   501        24.64%                       2.95  SICAK NOKTA (>1,5)
+magaza_id                  21        10.73%                       2.28  SICAK NOKTA (>1,5)
+tarih                      14        10.47%                       2.08  SICAK NOKTA (>1,5)
+magaza_id+urun_id      10,001         2.65%                       1.22  dengeli
+siparis_id           2,993,069         0.03%                       1.00  dengeli
+
+En ├ğok olay ├╝reten 5 ├╝r├╝n ve 5 ma─şaza:
+ÔöîÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔö¼ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔö¼ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÉ
+Ôöé urun_id Ôöé  olay  Ôöé yuzde  Ôöé
+Ôöé  int64  Ôöé int64  Ôöé double Ôöé
+Ôö£ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔö╝ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔö╝ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöñ
+Ôöé       1 Ôöé 739062 Ôöé  24.64 Ôöé
+Ôöé       2 Ôöé 318145 Ôöé   10.6 Ôöé
+Ôöé       3 Ôöé 195504 Ôöé   6.52 Ôöé
+Ôöé       4 Ôöé 137406 Ôöé   4.58 Ôöé
+Ôöé       5 Ôöé 105747 Ôöé   3.52 Ôöé
+ÔööÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔö┤ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔö┤ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöİ
+
+ÔöîÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔö¼ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔö¼ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÉ
+Ôöé magaza_id Ôöé  olay  Ôöé yuzde  Ôöé
+Ôöé   int64   Ôöé int64  Ôöé double Ôöé
+Ôö£ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔö╝ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔö╝ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöñ
+Ôöé        20 Ôöé 322015 Ôöé  10.73 Ôöé
+Ôöé        19 Ôöé 321773 Ôöé  10.73 Ôöé
+Ôöé         6 Ôöé 214620 Ôöé   7.15 Ôöé
+Ôöé        16 Ôöé 214214 Ôöé   7.14 Ôöé
+Ôöé        17 Ôöé 214028 Ôöé   7.13 Ôöé
+ÔööÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔö┤ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔö┤ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöİ
+
+
+Tuzlama ┬À urun_id: ├Ânce en dolu├Àort = 2.95  ÔåÆ  sonra (8 ek) = 1.56
+  Bedeli: ayn─▒ anahtar─▒n sat─▒rlar─▒ art─▒k birden ├ğok b├Âl├╝mde; toplamak i├ğin ikinci bir toplama ad─▒m─▒ gerekir.
+
+Tekrar eden olay (birebir ayn─▒ sat─▒r): 5,911  (toplam─▒n %0.197'i)
+Tekrarlar ay─▒klanmasayd─▒ stok de─şi┼şimi yanl─▒┼ş ├ğ─▒kan ├╝r├╝n: 403 ┬À en b├╝y├╝k hata: 5980 adet
+
+== kanit/olcumler.csv'ye eklenecek sat─▒rlar ==
+7,Sude,en b├╝y├╝k anahtar pay─▒ ┬À urun_id,24.64,%,1,501 farkl─▒ anahtar
+7,Sude,en dolu ├À ortalama ┬À urun_id,2.95,oran,1,8 b├Âl├╝m ┬À hash
+7,Sude,en b├╝y├╝k anahtar pay─▒ ┬À magaza_id,10.73,%,1,21 farkl─▒ anahtar
+7,Sude,en dolu ├À ortalama ┬À magaza_id,2.28,oran,1,8 b├Âl├╝m ┬À hash
+7,Sude,en b├╝y├╝k anahtar pay─▒ ┬À tarih,10.47,%,1,14 farkl─▒ anahtar
+7,Sude,en dolu ├À ortalama ┬À tarih,2.08,oran,1,8 b├Âl├╝m ┬À hash
+7,Sude,en b├╝y├╝k anahtar pay─▒ ┬À magaza_id+urun_id,2.65,%,1,10001 farkl─▒ anahtar
+7,Sude,en dolu ├À ortalama ┬À magaza_id+urun_id,1.22,oran,1,8 b├Âl├╝m ┬À hash
+7,Sude,en b├╝y├╝k anahtar pay─▒ ┬À siparis_id,0.03,%,1,2993069 farkl─▒ anahtar
+7,Sude,en dolu ├À ortalama ┬À siparis_id,1.0,oran,1,8 b├Âl├╝m ┬À hash
+7,Sude,tuzlama ├Âncesi en dolu ├À ortalama ┬À urun_id,2.95,oran,1,8 b├Âl├╝m
+7,Sude,tuzlama sonras─▒ en dolu ├À ortalama ┬À urun_id,1.56,oran,1,8 ek ┬À 8 b├Âl├╝m
+7,Sude,tekrar eden olay say─▒s─▒,5911,olay,1,toplam─▒n %0.197'i
+7,Sude,tekrar y├╝z├╝nden stoku yanl─▒┼ş ├ğ─▒kan ├╝r├╝n,403,├╝r├╝n,1,en b├╝y├╝k hata 5980 adet

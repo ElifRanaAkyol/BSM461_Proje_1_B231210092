@@ -1,23 +1,13 @@
-# Yeniden başlatma deneyi · 2026-12-07 12:54:37 UTC · hız 3500 olay/s · 120 s · 50. saniyede SIGKILL
-12:55:58 akış işi SIGKILL ile öldürüldü (çökme)
-12:56:29 akış işi aynı checkpoint ile yeniden başlatıldı
-12:57:14 üretici bitti; 120 s yetişme bekleniyor
-✓ toplam 420.000 olay
-Delta s3a://tablolar/satis_akis_ana: 419239 satır · 419239 tekil olay · 0 çift yazılmış · 10 sürüm (commit)
-  📏 Z8 · yeniden başlatma ana: Delta'daki ham olay = 419239 satır  (tekil 419239 · çift yazılmış 0 · 10 commit)
-{
- "calisma": "ana",
- "gonderilen": 420000,
- "kafka_gelen": 420871,
- "tekrar_mesaj": 871,
- "kirli": 763,
- "beklenen_temiz": 419237,
- "A2_sayilan": 419239,
- "A2_girmeyen": -2,
- "A2_girmeyen_yuzde": -0.0,
- "A1_sayilan": 419239,
- "A1_girmeyen": -2,
- "spark_watermark_atilan": 0,
- "kritik_urun": 77,
- "aciklama": "yeniden başlatma deneyi · 50. s'de SIGKILL"
-}
+﻿├£reticinin g├Ânderdi─şi (tekrarlar hari├ğ) : 12,000
+Kafka'dan okunan (tekrarlar dahil)      : 11,175
+Watermark y├╝z├╝nden at─▒lan (ge├ğ olay)    : 0  ÔåÆ g├Ânderilenin %0.00'i
+Kapanm─▒┼ş pencerelerde say─▒lan           : 238  (4 pencere)
+─░ki kez yaz─▒lm─▒┼ş pencere                : 0   (yeniden ba┼şlatma deneyinde 0 olmal─▒)
+Not: son ~watermark s├╝resindeki pencereler hen├╝z kapanmad─▒─ş─▒ i├ğin say─▒lan < g├Ânderilen olabilir;
+     ├╝retici durduktan sonra yeni olay gelmezse watermark ilerlemez ve o pencereler yaz─▒lmaz.
+
+== kanit/olcumler.csv'ye eklenecek sat─▒rlar ==
+11,Rana,g├Ânderilen olay ┬À yeniden,12000,olay,1,├╝retici ├ğ─▒kt─▒s─▒
+11,Rana,Kafka'dan okunan ┬À yeniden,11175,olay,1,tekrarlar dahil
+11,Rana,watermark ile at─▒lan ┬À yeniden,0,olay,1,%0.00
+11,Rana,say─▒lan olay ┬À yeniden,238,olay,1,4 kapanm─▒┼ş pencere

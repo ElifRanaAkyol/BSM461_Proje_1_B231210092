@@ -1,0 +1,122 @@
+adim,kim,olcum,deger,birim,tekrar,not
+4,Sude,olay başına ortalama boyut (JSON),153.5,bayt,1,hesap: kanit/bicim-olcum.txt · 460.5 MB ÷ 3000000 olay
+6,Sude,JSON toplam boyut,460.5,MB,1,14 dosya
+6,Sude,JSON ortalama dosya boyutu,32.9,MB,1,s3://ham/satis/tarih=…
+6,Sude,sorgu süresi JSON (tür başına ciro),8.04,s,3,DuckDB · read_json_auto
+6,Sude,Parquet snappy boyut,72.0,MB,1,JSON'un %15.6'i
+6,Sude,sorgu süresi Parquet snappy,0.206,s,3,aynı sorgu · DuckDB
+6,Sude,Parquet zstd boyut,30.6,MB,1,JSON'un %6.6'i
+6,Sude,sorgu süresi Parquet zstd,0.184,s,3,aynı sorgu · DuckDB
+6,Sude,Parquet gzip boyut,37.3,MB,1,JSON'un %8.1'i
+6,Sude,sorgu süresi Parquet gzip,0.218,s,3,aynı sorgu · DuckDB
+7,Sude,en büyük anahtar payı · urun_id,24.64,%,1,501 farklı anahtar
+7,Sude,en dolu ÷ ortalama · urun_id,2.95,oran,1,8 bölüm · hash
+7,Sude,en büyük anahtar payı · magaza_id,10.73,%,1,21 farklı anahtar
+7,Sude,en dolu ÷ ortalama · magaza_id,2.28,oran,1,8 bölüm · hash
+7,Sude,en büyük anahtar payı · tarih,10.47,%,1,14 farklı anahtar
+7,Sude,en dolu ÷ ortalama · tarih,2.08,oran,1,8 bölüm · hash
+7,Sude,en büyük anahtar payı · magaza_id+urun_id,2.65,%,1,10001 farklı anahtar
+7,Sude,en dolu ÷ ortalama · magaza_id+urun_id,1.22,oran,1,8 bölüm · hash
+7,Sude,en büyük anahtar payı · siparis_id,0.03,%,1,2993069 farklı anahtar
+7,Sude,en dolu ÷ ortalama · siparis_id,1.0,oran,1,8 bölüm · hash
+7,Sude,tuzlama öncesi en dolu ÷ ortalama · urun_id,2.95,oran,1,8 bölüm
+7,Sude,tuzlama sonrası en dolu ÷ ortalama · urun_id,1.56,oran,1,8 ek · 8 bölüm
+7,Sude,tekrar eden olay sayısı,5911,olay,1,toplamın %0.197'i
+7,Sude,tekrar yüzünden stoku yanlış çıkan ürün,403,ürün,1,en büyük hata 5980 adet
+8,Sude,eksik alanlı kayıt,2991,kayıt,1,alan JSON'da hiç yok
+8,Sude,boş değerli kayıt,2981,kayıt,1,alan null
+8,Sude,eksik alan · olay_zamani,0,kayıt,1,kanit/toplu-broadcast.txt
+8,Sude,boş değer · olay_zamani,0,kayıt,1,kanit/toplu-broadcast.txt
+8,Sude,eksik alan · siparis_id,509,kayıt,1,kanit/toplu-broadcast.txt
+8,Sude,boş değer · siparis_id,514,kayıt,1,kanit/toplu-broadcast.txt
+8,Sude,eksik alan · magaza_id,504,kayıt,1,kanit/toplu-broadcast.txt
+8,Sude,boş değer · magaza_id,456,kayıt,1,kanit/toplu-broadcast.txt
+8,Sude,eksik alan · urun_id,477,kayıt,1,kanit/toplu-broadcast.txt
+8,Sude,boş değer · urun_id,509,kayıt,1,kanit/toplu-broadcast.txt
+8,Sude,eksik alan · adet,548,kayıt,1,kanit/toplu-broadcast.txt
+8,Sude,boş değer · adet,533,kayıt,1,kanit/toplu-broadcast.txt
+8,Sude,eksik alan · birim_fiyat,471,kayıt,1,kanit/toplu-broadcast.txt
+8,Sude,boş değer · birim_fiyat,484,kayıt,1,kanit/toplu-broadcast.txt
+8,Sude,eksik alan · tur,482,kayıt,1,kanit/toplu-broadcast.txt
+8,Sude,boş değer · tur,485,kayıt,1,kanit/toplu-broadcast.txt
+8,Sude,tekrar eden olay,5911,olay,1,birebir aynı satır
+8,Sude,karantinaya alınan kayıt,3986,kayıt,1,zorunlu alan eksik/boş
+8,Sude,fiyatı düzeltilen kayıt,952,kayıt,1,aynı ürünün fiyatından
+8,Sude,temiz kayıt,2990103,kayıt,1,ham 3000000
+8,Sude,Spark Parquet dosya sayısı · birleştirilmemiş,112,dosya,1,tarih=… bölümlü · zstd
+8,Sude,Spark Parquet ortalama dosya boyutu · birleştirilmemiş,0.34,MB,1,küçük dosya kontrolü
+8,Sude,Parquet okuma (iade sayımı) · birleştirilmemiş,1.75,s,1,112 dosya
+8,Sude,Soru 1 (ürün özeti) süresi · join=broadcast (küçük dosya),1.71,s,3,noop yazma · ilk çalıştırma dahil
+8,Sude,Soru 2 (günlük ciro) süresi · join=broadcast (küçük dosya),1.59,s,3,noop yazma · ilk çalıştırma dahil
+8,Sude,Spark Parquet dosya sayısı · birleştirilmiş,14,dosya,1,tarih=… bölümlü · zstd
+8,Sude,Spark Parquet ortalama dosya boyutu · birleştirilmiş,2.46,MB,1,küçük dosya kontrolü
+8,Sude,Parquet okuma (iade sayımı) · birleştirilmiş,1.31,s,1,14 dosya
+8,Sude,Soru 1 (ürün özeti) süresi · join=broadcast,1.65,s,3,noop yazma · ilk çalıştırma dahil
+8,Sude,Soru 2 (günlük ciro) süresi · join=broadcast,1.09,s,3,noop yazma · ilk çalıştırma dahil
+10,Rana,DELETE ile silinen satır (2026-11-25 · mağaza 1),6232,satır,1,DESCRIBE HISTORY sürüm 3
+10,Rana,Delta kesme · önce,2990103,satır,1,satis_deney
+10,Rana,Delta kesme · sonra okunan,2990103,satır,1,yeni sürüm commit edilmedi
+10,Rana,Parquet kesme · önce,2990103,satır,1,satis_deney
+10,Rana,Parquet kesme · sonra okunan,3303051,satır,1,ne eski ne yeni (12 kat = 35881236)
+10,Rana,Parquet kesme · klasörde kalan,15,dosya,1,+154 _temporary yarım dosya
+8,Rana,Parquet okuma (iade sayımı) · birleştirilmemiş,1.43,s,1,112 dosya · sortmerge çalıştırması
+8,Rana,Soru 1 (ürün özeti) süresi · join=sortmerge,2.62,s,3,noop yazma · ilk çalıştırma dahil
+8,Rana,Soru 2 (günlük ciro) süresi · join=sortmerge,2.93,s,3,noop yazma · ilk çalıştırma dahil
+8,Rana,Exchange sayısı Soru 1 · sortmerge → broadcast,2 → 1,adet,1,explain-1-sortmerge.txt (5 toplam) · explain-1.txt (3 toplam) eksi Soru 2
+8,Rana,Exchange sayısı Soru 2 · sortmerge → broadcast,3 → 2,adet,1,+1 BroadcastExchange
+9,Rana,MongoDB satis_gunluk belge sayısı,125760,belge,1,mağaza×ürün×gün
+9,Rana,E1 ürün stoğu p99 · indekssiz,0.85,ms,1000,p50 0.60 ms
+9,Rana,E2 kritik stoklu ürünler p99 · indekssiz,1.6,ms,1000,p50 1.06 ms
+9,Rana,E3 mağaza×ürün son 7 gün p99 · indekssiz,110.47,ms,1000,p50 70.69 ms
+9,Rana,E4 mağaza son 14 gün ciro p99 · indekssiz,1.64,ms,1000,p50 0.92 ms
+9,Rana,E1 ürün stoğu p99 · indeksli,0.97,ms,1000,p50 0.62 ms
+9,Rana,E2 kritik stoklu ürünler p99 · indeksli,1.4,ms,1000,p50 0.89 ms
+9,Rana,E3 mağaza×ürün son 7 gün p99 · indeksli,1.13,ms,1000,p50 0.76 ms
+9,Rana,E4 mağaza son 14 gün ciro p99 · indeksli,1.29,ms,1000,p50 0.74 ms
+9,Rana,E3 incelenen belge · indeksli,7,belge,1,explain executionStats
+9,Rana,E3 incelenen belge · indekssiz,125760,belge,1,COLLSCAN
+11,Rana,gönderilen olay · wm10-gec015,9000,olay,1,üretici çıktısı
+11,Rana,Kafka'dan okunan · wm10-gec015,10074,olay,1,tekrarlar dahil
+11,Rana,watermark ile atılan · wm10-gec015,0,olay,1,%0.00
+11,Rana,sayılan olay · wm10-gec015,210,olay,1,3 kapanmış pencere
+11,Rana,gönderilen olay · wm10-gec030,9000,olay,1,üretici çıktısı
+11,Rana,Kafka'dan okunan · wm10-gec030,9023,olay,1,tekrarlar dahil
+11,Rana,watermark ile atılan · wm10-gec030,0,olay,1,%0.00
+11,Rana,sayılan olay · wm10-gec030,255,olay,1,3 kapanmış pencere
+11,Rana,gönderilen olay · wm2-gec015,9000,olay,1,üretici çıktısı
+11,Rana,Kafka'dan okunan · wm2-gec015,9021,olay,1,tekrarlar dahil
+11,Rana,watermark ile atılan · wm2-gec015,1048,olay,1,%11.64
+11,Rana,sayılan olay · wm2-gec015,841,olay,1,11 kapanmış pencere
+11,Rana,gönderilen olay · wm2-gec030,9000,olay,1,üretici çıktısı
+11,Rana,Kafka'dan okunan · wm2-gec030,9023,olay,1,tekrarlar dahil
+11,Rana,watermark ile atılan · wm2-gec030,2054,olay,1,%22.82
+11,Rana,sayılan olay · wm2-gec030,1678,olay,1,11 kapanmış pencere
+11,Rana,gönderilen olay · yeniden,12000,olay,1,üretici çıktısı
+11,Rana,Kafka'dan okunan · yeniden,11175,olay,1,tekrarlar dahil
+11,Rana,watermark ile atılan · yeniden,0,olay,1,%0.00
+11,Rana,sayılan olay · yeniden,238,olay,1,4 kapanmış pencere
+11,Rana,Kafka konusundaki toplam mesaj · yeniden,12026,mesaj,1,kafka-get-offsets 12 bölüm toplamı
+11,Rana,en dolu bölüm payı · yeniden,3560,mesaj,1,bölüm 11 · en dolu÷ortalama 3.55
+14,Rana,gönderilen olay · kirilma (2 üretici × 18000),36000,olay,1,üretici çıktısı ✓ toplam 18.000 + 18.000
+14,Rana,Kafka konusundaki toplam mesaj · kirilma,36062,mesaj,1,kafka-get-offsets · bölüm 11: 10654
+14,Rana,akış işinin okuduğu (ilerleme günlüğü) · kirilma,34511,olay,1,iki çökme + yeniden başlatma
+14,Rana,iki kez yazılmış pencere · kirilma,0,pencere,1,13 kapanmış pencere · 8287 olay
+14,Rana,gönderilen olay · tepe (--hiz 2000 --sure 120),220000,olay,1,üretici çıktısı (~1833 olay/s)
+14,Rana,Kafka'dan okunan · tepe,224454,olay,1,tekrarlar dahil
+14,Rana,işlenen hız · tepe · ciro sorgusu,1784,olay/s,12,Σgirdi÷Σsure_ms
+14,Rana,işlenen hız · tepe · stok sorgusu,1863,olay/s,11,Σgirdi÷Σsure_ms
+14,Rana,işlenen hız · tepe · sayım sorgusu,1976,olay/s,13,Σgirdi÷Σsure_ms
+14,Rana,tetik aralığını aşan yığın · tepe,13,yığın,36,en uzun 14530 ms
+11,Rana,Kafka'dan okunan · wm10-gec015 · temiz çalıştırma,9021,olay,1,10074 − yarıda kesilen ilk denemenin 1053 olayı
+8,Rana,Spark UI · okuma aşaması görev sayısı,17,görev,1,kanit/spark-ui-*.png
+8,Rana,Spark UI · Stage 6 girdi,146.2,MiB,1,shuffle yazma 29.2 MiB
+8,Rana,Spark UI · Stage 6 görev süresi en uzun ÷ ortanca,1.14,oran,1,min 2 s · ortanca 7 s · en uzun 8 s · diske taşma 3.6–4.4 MiB
+13,Rana,pano son güncelleme · pano-canli.png,6,sn,1,ekran görüntüsü
+13,Rana,pano son güncelleme · pano.png (akış durmuşken),77,sn,1,ekran görüntüsü
+13,Rana,kritik stok örneği · ürün 82 · pano.png,-7,adet,1,ekran görüntüsü
+13,Rana,kritik stok örneği · ürün 9 · pano-canli.png,-58,adet,1,ekran görüntüsü
+13,Rana,kritik eşiğin altındaki ürün sayısı · pano-canli.png,74,ürün,1,ekran görüntüsü
+10,Sude,en çok satan ürünün adet payı (ürün 1),24.7,%,1,kanit/grafik-bulgular.txt
+10,Sude,ilk 10 ürünün adet payı,60.2,%,1,kanit/grafik-bulgular.txt
+10,Sude,ürün bazında iade oranı aralığı,1.67–7.87,%,1,kategori bazında 4.38–4.48
+10,Sude,Pazar cirosu ÷ hafta içi cirosu,1.8,oran,1,Pazar ~922 milyon TL · Pzt–Çar ~513 milyon TL

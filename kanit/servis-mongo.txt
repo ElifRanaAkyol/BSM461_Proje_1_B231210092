@@ -1,0 +1,33 @@
+﻿Y├╝klendi (4.0 s): stok 500 ┬À satis_gunluk 125,760 ┬À ciro_gunluk 280 belge
+Kritik stok e┼şi─şi (en d├╝┼ş├╝k %10): 1723 adet  ┬À en d├╝┼ş├╝k stok 655 ┬À ortanca 3917
+
+== indekssiz ==
+  E1 ├╝r├╝n sto─şu                p50   0.62 ms ┬À p99   1.11 ms
+  E2 kritik stoklu ├╝r├╝nler     p50   1.25 ms ┬À p99   2.28 ms ┬À plan: COLLSCAN
+  E3 ma─şaza├ù├╝r├╝n son 7 g├╝n     p50  72.93 ms ┬À p99 127.47 ms ┬À plan: COLLSCAN
+  E4 ma─şaza son 14 g├╝n ciro    p50   0.93 ms ┬À p99   2.23 ms ┬À plan: COLLSCAN
+
+== indeksli ==
+  E1 ├╝r├╝n sto─şu                p50   0.65 ms ┬À p99   1.76 ms
+  E2 kritik stoklu ├╝r├╝nler     p50   0.88 ms ┬À p99   2.17 ms ┬À plan: FETCH ÔåÉ IXSCAN
+  E3 ma─şaza├ù├╝r├╝n son 7 g├╝n     p50   0.75 ms ┬À p99   1.65 ms ┬À plan: FETCH ÔåÉ IXSCAN
+  E4 ma─şaza son 14 g├╝n ciro    p50   0.75 ms ┬À p99   1.75 ms ┬À plan: FETCH ÔåÉ IXSCAN
+
+== explain: incelenen belge say─▒s─▒ (E3) ==
+  indeksli: 7 belge incelendi ┬À 7 belge d├Ând├╝
+  indekssiz (zorla COLLSCAN): 125,760 belge incelendi ┬À 7 belge d├Ând├╝
+
+Kritik stok e┼şi─şi 1723 alt─▒ndaki ├╝r├╝nler: 50
+
+== kanit/olcumler.csv'ye eklenecek sat─▒rlar ==
+9,Rana,MongoDB satis_gunluk belge say─▒s─▒,125760,belge,1,ma─şaza├ù├╝r├╝n├ùg├╝n
+9,Rana,E1 ├╝r├╝n sto─şu p99 ┬À indekssiz,1.11,ms,1000,p50 0.62 ms
+9,Rana,E2 kritik stoklu ├╝r├╝nler p99 ┬À indekssiz,2.28,ms,1000,p50 1.25 ms
+9,Rana,E3 ma─şaza├ù├╝r├╝n son 7 g├╝n p99 ┬À indekssiz,127.47,ms,1000,p50 72.93 ms
+9,Rana,E4 ma─şaza son 14 g├╝n ciro p99 ┬À indekssiz,2.23,ms,1000,p50 0.93 ms
+9,Rana,E1 ├╝r├╝n sto─şu p99 ┬À indeksli,1.76,ms,1000,p50 0.65 ms
+9,Rana,E2 kritik stoklu ├╝r├╝nler p99 ┬À indeksli,2.17,ms,1000,p50 0.88 ms
+9,Rana,E3 ma─şaza├ù├╝r├╝n son 7 g├╝n p99 ┬À indeksli,1.65,ms,1000,p50 0.75 ms
+9,Rana,E4 ma─şaza son 14 g├╝n ciro p99 ┬À indeksli,1.75,ms,1000,p50 0.75 ms
+9,Rana,E3 incelenen belge ┬À indeksli,7,belge,1,explain executionStats
+9,Rana,E3 incelenen belge ┬À indekssiz,125760,belge,1,COLLSCAN

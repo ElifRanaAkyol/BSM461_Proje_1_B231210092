@@ -1,0 +1,43 @@
+﻿
+== ┼Şekil 1 i├ğin ==
+En ├ğok satan ├╝r├╝n 1: 1.991.707 adet, toplam sat─▒┼ş─▒n %24.7'i
+─░lk 10 ├╝r├╝n toplam sat─▒┼ş─▒n %60.2'i
+─░ade oran─▒: en d├╝┼ş├╝k %1.67 ┬À en y├╝ksek %7.87 (500 ├╝r├╝n)
+    kategori satilan_adet iade_orani   net_ciro  brut_kar
+1       spor      1047175     0.0448 1762681990 661587765
+2 elektronik      1421373     0.0439 1529140488 585624875
+3    oyuncak      2811507     0.0442 1487946335 650292338
+4       g─▒da       659228     0.0443 1175036008 345887125
+5   kozmetik       511372     0.0443  764675997 229379157
+6         ev       558279     0.0438  740554491 286782127
+7  k─▒rtasiye       533869     0.0441  694652987 269644945
+8      giyim       534420     0.0445  668593087 245152347
+
+== ┼Şekil 2 i├ğin ==
+        tarih  net_ciro   gun_adi
+3  2026-11-22 922703220     Pazar
+10 2026-11-29 921447677     Pazar
+2  2026-11-21 719210526 Cumartesi
+9  2026-11-28 716625413 Cumartesi
+1  2026-11-20 668194665      Cuma
+8  2026-11-27 666684900      Cuma
+7  2026-11-26 564604133  Per┼şembe
+14 2026-12-03 563968218  Per┼şembe
+12 2026-12-01 516006133      Sal─▒
+11 2026-11-30 513615890 Pazartesi
+13 2026-12-02 512896643  ├çar┼şamba
+6  2026-11-25 512516592  ├çar┼şamba
+4  2026-11-23 512465569 Pazartesi
+5  2026-11-24 512337324      Sal─▒
+      sehir   net_ciro
+7   Kocaeli 1579601874
+5  ─░stanbul 1264440519
+9   Sakarya 1264257646
+8     Konya 1256594038
+2    Ankara  948532644
+4 Eski┼şehir  940510989
+3     Bursa  628355224
+1     Adana  626960789
+6     ─░zmir  314023177
+
+Grafikler: analiz/sekil1.png, analiz/sekil2.png

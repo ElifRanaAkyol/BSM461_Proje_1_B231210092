@@ -1,0 +1,87 @@
+# Performans deneyi · broadcast join · autoBroadcastJoinThreshold=10485760
+
+== Physical Plan ==
+* HashAggregate (14)
++- Exchange (13)
+   +- * HashAggregate (12)
+      +- * Project (11)
+         +- * BroadcastHashJoin Inner BuildRight (10)
+            :- * Project (4)
+            :  +- * Filter (3)
+            :     +- * ColumnarToRow (2)
+            :        +- Scan parquet  (1)
+            +- BroadcastExchange (9)
+               +- * Filter (8)
+                  +- InMemoryTableScan (5)
+                        +- InMemoryRelation (6)
+                              +- Scan csv  (7)
+
+
+(1) Scan parquet 
+Output [5]: [urun_id#949, adet#953, birim_fiyat#954, tur#955, tarih#957]
+Batched: true
+Location: InMemoryFileIndex [s3a://islenmis/satis]
+PushedFilters: [In(tur, [iade,satis]), IsNotNull(urun_id)]
+ReadSchema: struct<urun_id:int,adet:int,birim_fiyat:double,tur:string>
+
+(2) ColumnarToRow [codegen id : 2]
+Input [5]: [urun_id#949, adet#953, birim_fiyat#954, tur#955, tarih#957]
+
+(3) Filter [codegen id : 2]
+Input [5]: [urun_id#949, adet#953, birim_fiyat#954, tur#955, tarih#957]
+Condition : (tur#955 IN (satis,iade) AND isnotnull(urun_id#949))
+
+(4) Project [codegen id : 2]
+Output [4]: [urun_id#949, adet#953, birim_fiyat#954, tur#955]
+Input [5]: [urun_id#949, adet#953, birim_fiyat#954, tur#955, tarih#957]
+
+(5) InMemoryTableScan
+Output [3]: [urun_id#17, kategori#18, birim_maliyet#20]
+Arguments: [urun_id#17, kategori#18, birim_maliyet#20], [isnotnull(urun_id#17)]
+
+(6) InMemoryRelation
+Arguments: [urun_id#17, kategori#18, marka#19, birim_maliyet#20], CachedRDDBuilder(org.apache.spark.sql.execution.columnar.DefaultCachedBatchSerializer@55005385,StorageLevel(disk, memory, deserialized, 1 replicas),FileScan csv [urun_id#17,kategori#18,marka#19,birim_maliyet#20] Batched: false, DataFilters: [], Format: CSV, Location: InMemoryFileIndex(1 paths)[s3a://ham/boyut/satis/urunler.csv], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<urun_id:int,kategori:string,marka:string,birim_maliyet:double>
+,None)
+
+(7) Scan csv 
+Output [4]: [urun_id#17, kategori#18, marka#19, birim_maliyet#20]
+Batched: false
+Location: InMemoryFileIndex [s3a://ham/boyut/satis/urunler.csv]
+ReadSchema: struct<urun_id:int,kategori:string,marka:string,birim_maliyet:double>
+
+(8) Filter [codegen id : 1]
+Input [3]: [urun_id#17, kategori#18, birim_maliyet#20]
+Condition : isnotnull(urun_id#17)
+
+(9) BroadcastExchange
+Input [3]: [urun_id#17, kategori#18, birim_maliyet#20]
+Arguments: HashedRelationBroadcastMode(List(cast(input[0, int, false] as bigint)),false), [plan_id=624]
+
+(10) BroadcastHashJoin [codegen id : 2]
+Left keys [1]: [urun_id#949]
+Right keys [1]: [urun_id#17]
+Join type: Inner
+Join condition: None
+
+(11) Project [codegen id : 2]
+Output [5]: [adet#953, birim_fiyat#954, tur#955, kategori#18, birim_maliyet#20]
+Input [7]: [urun_id#949, adet#953, birim_fiyat#954, tur#955, urun_id#17, kategori#18, birim_maliyet#20]
+
+(12) HashAggregate [codegen id : 2]
+Input [5]: [adet#953, birim_fiyat#954, tur#955, kategori#18, birim_maliyet#20]
+Keys [1]: [kategori#18]
+Functions [3]: [partial_sum(CASE WHEN (tur#955 = satis) THEN adet#953 END), partial_sum(CASE WHEN (tur#955 = iade) THEN adet#953 END), partial_sum((cast(adet#953 as double) * (birim_fiyat#954 - birim_maliyet#20)))]
+Aggregate Attributes [3]: [sum#1062L, sum#1063L, sum#1064]
+Results [4]: [kategori#18, sum#1065L, sum#1066L, sum#1067]
+
+(13) Exchange
+Input [4]: [kategori#18, sum#1065L, sum#1066L, sum#1067]
+Arguments: hashpartitioning(kategori#18, 8), ENSURE_REQUIREMENTS, [plan_id=630]
+
+(14) HashAggregate [codegen id : 3]
+Input [4]: [kategori#18, sum#1065L, sum#1066L, sum#1067]
+Keys [1]: [kategori#18]
+Functions [3]: [sum(CASE WHEN (tur#955 = satis) THEN adet#953 END), sum(CASE WHEN (tur#955 = iade) THEN adet#953 END), sum((cast(adet#953 as double) * (birim_fiyat#954 - birim_maliyet#20)))]
+Aggregate Attributes [3]: [sum(CASE WHEN (tur#955 = satis) THEN adet#953 END)#992L, sum(CASE WHEN (tur#955 = iade) THEN adet#953 END)#994L, sum((cast(adet#953 as double) * (birim_fiyat#954 - birim_maliyet#20)))#996]
+Results [4]: [kategori#18, sum(CASE WHEN (tur#955 = satis) THEN adet#953 END)#992L AS satilan#993L, sum(CASE WHEN (tur#955 = iade) THEN adet#953 END)#994L AS iade#995L, sum((cast(adet#953 as double) * (birim_fiyat#954 - birim_maliyet#20)))#996 AS brut_kar#997]
+

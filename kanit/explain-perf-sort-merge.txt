@@ -1,0 +1,102 @@
+# Performans deneyi · sort-merge join · autoBroadcastJoinThreshold=-1
+
+== Physical Plan ==
+* HashAggregate (17)
++- Exchange (16)
+   +- * HashAggregate (15)
+      +- * Project (14)
+         +- * SortMergeJoin Inner (13)
+            :- * Sort (6)
+            :  +- Exchange (5)
+            :     +- * Project (4)
+            :        +- * Filter (3)
+            :           +- * ColumnarToRow (2)
+            :              +- Scan parquet  (1)
+            +- * Sort (12)
+               +- Exchange (11)
+                  +- * Filter (10)
+                     +- InMemoryTableScan (7)
+                           +- InMemoryRelation (8)
+                                 +- Scan csv  (9)
+
+
+(1) Scan parquet 
+Output [5]: [urun_id#321, adet#325, birim_fiyat#326, tur#327, tarih#329]
+Batched: true
+Location: InMemoryFileIndex [s3a://islenmis/satis]
+PushedFilters: [In(tur, [iade,satis]), IsNotNull(urun_id)]
+ReadSchema: struct<urun_id:int,adet:int,birim_fiyat:double,tur:string>
+
+(2) ColumnarToRow [codegen id : 1]
+Input [5]: [urun_id#321, adet#325, birim_fiyat#326, tur#327, tarih#329]
+
+(3) Filter [codegen id : 1]
+Input [5]: [urun_id#321, adet#325, birim_fiyat#326, tur#327, tarih#329]
+Condition : (tur#327 IN (satis,iade) AND isnotnull(urun_id#321))
+
+(4) Project [codegen id : 1]
+Output [4]: [urun_id#321, adet#325, birim_fiyat#326, tur#327]
+Input [5]: [urun_id#321, adet#325, birim_fiyat#326, tur#327, tarih#329]
+
+(5) Exchange
+Input [4]: [urun_id#321, adet#325, birim_fiyat#326, tur#327]
+Arguments: hashpartitioning(urun_id#321, 8), ENSURE_REQUIREMENTS, [plan_id=184]
+
+(6) Sort [codegen id : 2]
+Input [4]: [urun_id#321, adet#325, birim_fiyat#326, tur#327]
+Arguments: [urun_id#321 ASC NULLS FIRST], false, 0
+
+(7) InMemoryTableScan
+Output [3]: [urun_id#17, kategori#18, birim_maliyet#20]
+Arguments: [urun_id#17, kategori#18, birim_maliyet#20], [isnotnull(urun_id#17)]
+
+(8) InMemoryRelation
+Arguments: [urun_id#17, kategori#18, marka#19, birim_maliyet#20], CachedRDDBuilder(org.apache.spark.sql.execution.columnar.DefaultCachedBatchSerializer@55005385,StorageLevel(disk, memory, deserialized, 1 replicas),FileScan csv [urun_id#17,kategori#18,marka#19,birim_maliyet#20] Batched: false, DataFilters: [], Format: CSV, Location: InMemoryFileIndex(1 paths)[s3a://ham/boyut/satis/urunler.csv], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<urun_id:int,kategori:string,marka:string,birim_maliyet:double>
+,None)
+
+(9) Scan csv 
+Output [4]: [urun_id#17, kategori#18, marka#19, birim_maliyet#20]
+Batched: false
+Location: InMemoryFileIndex [s3a://ham/boyut/satis/urunler.csv]
+ReadSchema: struct<urun_id:int,kategori:string,marka:string,birim_maliyet:double>
+
+(10) Filter [codegen id : 3]
+Input [3]: [urun_id#17, kategori#18, birim_maliyet#20]
+Condition : isnotnull(urun_id#17)
+
+(11) Exchange
+Input [3]: [urun_id#17, kategori#18, birim_maliyet#20]
+Arguments: hashpartitioning(urun_id#17, 8), ENSURE_REQUIREMENTS, [plan_id=192]
+
+(12) Sort [codegen id : 4]
+Input [3]: [urun_id#17, kategori#18, birim_maliyet#20]
+Arguments: [urun_id#17 ASC NULLS FIRST], false, 0
+
+(13) SortMergeJoin [codegen id : 5]
+Left keys [1]: [urun_id#321]
+Right keys [1]: [urun_id#17]
+Join type: Inner
+Join condition: None
+
+(14) Project [codegen id : 5]
+Output [5]: [adet#325, birim_fiyat#326, tur#327, kategori#18, birim_maliyet#20]
+Input [7]: [urun_id#321, adet#325, birim_fiyat#326, tur#327, urun_id#17, kategori#18, birim_maliyet#20]
+
+(15) HashAggregate [codegen id : 5]
+Input [5]: [adet#325, birim_fiyat#326, tur#327, kategori#18, birim_maliyet#20]
+Keys [1]: [kategori#18]
+Functions [3]: [partial_sum(CASE WHEN (tur#327 = satis) THEN adet#325 END), partial_sum(CASE WHEN (tur#327 = iade) THEN adet#325 END), partial_sum((cast(adet#325 as double) * (birim_fiyat#326 - birim_maliyet#20)))]
+Aggregate Attributes [3]: [sum#434L, sum#435L, sum#436]
+Results [4]: [kategori#18, sum#437L, sum#438L, sum#439]
+
+(16) Exchange
+Input [4]: [kategori#18, sum#437L, sum#438L, sum#439]
+Arguments: hashpartitioning(kategori#18, 8), ENSURE_REQUIREMENTS, [plan_id=201]
+
+(17) HashAggregate [codegen id : 6]
+Input [4]: [kategori#18, sum#437L, sum#438L, sum#439]
+Keys [1]: [kategori#18]
+Functions [3]: [sum(CASE WHEN (tur#327 = satis) THEN adet#325 END), sum(CASE WHEN (tur#327 = iade) THEN adet#325 END), sum((cast(adet#325 as double) * (birim_fiyat#326 - birim_maliyet#20)))]
+Aggregate Attributes [3]: [sum(CASE WHEN (tur#327 = satis) THEN adet#325 END)#364L, sum(CASE WHEN (tur#327 = iade) THEN adet#325 END)#366L, sum((cast(adet#325 as double) * (birim_fiyat#326 - birim_maliyet#20)))#368]
+Results [4]: [kategori#18, sum(CASE WHEN (tur#327 = satis) THEN adet#325 END)#364L AS satilan#365L, sum(CASE WHEN (tur#327 = iade) THEN adet#325 END)#366L AS iade#367L, sum((cast(adet#325 as double) * (birim_fiyat#326 - birim_maliyet#20)))#368 AS brut_kar#369]
+

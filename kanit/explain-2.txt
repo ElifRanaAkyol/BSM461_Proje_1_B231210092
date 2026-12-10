@@ -1,0 +1,60 @@
+# Son 7 günde en çok iade edilen ürünler (Parquet) — bölüm budama ve PushedFilters
+
+== Physical Plan ==
+AdaptiveSparkPlan (9)
++- Sort (8)
+   +- Exchange (7)
+      +- HashAggregate (6)
+         +- Exchange (5)
+            +- HashAggregate (4)
+               +- Project (3)
+                  +- Filter (2)
+                     +- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [4]: [urun_id#3792, adet#3796, tur#3798, tarih#3800]
+Batched: true
+Location: InMemoryFileIndex [s3a://islenmis/satis]
+PartitionFilters: [isnotnull(tarih#3800), (tarih#3800 >= 2026-11-30)]
+PushedFilters: [IsNotNull(tur), EqualTo(tur,iade)]
+ReadSchema: struct<urun_id:int,adet:int,tur:string>
+
+(2) Filter
+Input [4]: [urun_id#3792, adet#3796, tur#3798, tarih#3800]
+Condition : (isnotnull(tur#3798) AND (tur#3798 = iade))
+
+(3) Project
+Output [2]: [urun_id#3792, adet#3796]
+Input [4]: [urun_id#3792, adet#3796, tur#3798, tarih#3800]
+
+(4) HashAggregate
+Input [2]: [urun_id#3792, adet#3796]
+Keys [1]: [urun_id#3792]
+Functions [1]: [partial_sum(adet#3796)]
+Aggregate Attributes [1]: [sum#3824L]
+Results [2]: [urun_id#3792, sum#3825L]
+
+(5) Exchange
+Input [2]: [urun_id#3792, sum#3825L]
+Arguments: hashpartitioning(urun_id#3792, 8), ENSURE_REQUIREMENTS, [plan_id=2859]
+
+(6) HashAggregate
+Input [2]: [urun_id#3792, sum#3825L]
+Keys [1]: [urun_id#3792]
+Functions [1]: [sum(adet#3796)]
+Aggregate Attributes [1]: [sum(adet#3796)#3820L]
+Results [2]: [urun_id#3792, sum(adet#3796)#3820L AS iade_adet#3821L]
+
+(7) Exchange
+Input [2]: [urun_id#3792, iade_adet#3821L]
+Arguments: rangepartitioning(iade_adet#3821L DESC NULLS LAST, 8), ENSURE_REQUIREMENTS, [plan_id=2862]
+
+(8) Sort
+Input [2]: [urun_id#3792, iade_adet#3821L]
+Arguments: [iade_adet#3821L DESC NULLS LAST], true, 0
+
+(9) AdaptiveSparkPlan
+Output [2]: [urun_id#3792, iade_adet#3821L]
+Arguments: isFinalPlan=false
+

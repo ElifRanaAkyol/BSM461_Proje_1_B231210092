@@ -1,0 +1,2 @@
+E2 sorgu planı (dizinle) — executionStats yok, kazanan plan:
+{'stage': 'FETCH', 'inputStage': {'stage': 'IXSCAN', 'keyPattern': {'magaza_id': 1, 'pencere_bas': 1}, 'indexName': 'magaza_id_1_pencere_bas_1', 'isMultiKey': False, 'multiKeyPaths': {'magaza_id': [], 'pencere_bas': []}, 'isUnique': False, 'isSparse': False, 'isPartial': False, 'indexVersion': 2, 'direction': 'forward', 'indexBounds': {'magaza_id': ['[4, 4]'], 'pencere_bas': ['[new Date(1796500200000), new Date(9223372036854775807)]']}}}

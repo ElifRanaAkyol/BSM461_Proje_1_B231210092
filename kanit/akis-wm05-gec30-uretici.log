@@ -1,0 +1,20 @@
+→ Kafka 'satislar-wm05-gec30' · acks=all · idempotent=açık
+→ Kafka 'satislar-wm05-gec30' konusuna saniyede ~1000 olay · geç oranı 0.3 (en fazla 10 dk) · Ctrl+C ile dur
+  10.000 olay gönderildi
+  20.000 olay gönderildi
+  30.000 olay gönderildi
+  40.000 olay gönderildi
+  50.000 olay gönderildi
+  60.000 olay gönderildi
+  70.000 olay gönderildi
+  80.000 olay gönderildi
+  90.000 olay gönderildi
+  100.000 olay gönderildi
+  110.000 olay gönderildi
+  120.000 olay gönderildi
+  130.000 olay gönderildi
+  140.000 olay gönderildi
+  150.000 olay gönderildi
+  160.000 olay gönderildi
+  170.000 olay gönderildi
+✓ toplam 180.000 olay

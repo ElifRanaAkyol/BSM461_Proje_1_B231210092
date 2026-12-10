@@ -1,0 +1,12 @@
+﻿satislar:0:1618
+satislar:1:4860
+satislar:10:2374
+satislar:11:10654
+satislar:2:1619
+satislar:3:1543
+satislar:4:4056
+satislar:5:723
+satislar:6:1684
+satislar:7:3624
+satislar:8:548
+satislar:9:2759

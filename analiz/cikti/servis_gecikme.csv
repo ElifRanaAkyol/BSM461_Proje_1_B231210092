@@ -1,0 +1,7 @@
+desen,n,p50_ms,p99_ms,max_ms,aciklama
+E1 ürün özeti · _id ile,1000,0.75,1.02,2.34,_id dizini
+E2 mağaza son 24 saat · DİZİNSİZ,200,7.71,11.08,12.17,23520 belge tam tarama
+"E2 mağaza son 24 saat · dizin (magaza_id, pencere_bas)",1000,0.76,1.29,2.44,bileşik dizin
+E3 en çok satan 10 · DİZİNSİZ,1000,0.89,1.99,4.09,500 belgede bellekte sıralama
+E3 en çok satan 10 · dizin (satilan_adet),1000,0.52,2.1,4.73,dizin üzerinden ilk 10
+E4 kritik stok listesi (akış sonucu),1000,0.31,1.26,3.65,satis_ana.stok

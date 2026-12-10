@@ -1,0 +1,13 @@
+﻿├£reticinin g├Ânderdi─şi (tekrarlar hari├ğ) : 9,000
+Kafka'dan okunan (tekrarlar dahil)      : 9,023
+Watermark y├╝z├╝nden at─▒lan (ge├ğ olay)    : 0  ÔåÆ g├Ânderilenin %0.00'i
+Kapanm─▒┼ş pencerelerde say─▒lan           : 255  (3 pencere)
+─░ki kez yaz─▒lm─▒┼ş pencere                : 0   (yeniden ba┼şlatma deneyinde 0 olmal─▒)
+Not: son ~watermark s├╝resindeki pencereler hen├╝z kapanmad─▒─ş─▒ i├ğin say─▒lan < g├Ânderilen olabilir;
+     ├╝retici durduktan sonra yeni olay gelmezse watermark ilerlemez ve o pencereler yaz─▒lmaz.
+
+== kanit/olcumler.csv'ye eklenecek sat─▒rlar ==
+11,Rana,g├Ânderilen olay ┬À wm10-gec030,9000,olay,1,├╝retici ├ğ─▒kt─▒s─▒
+11,Rana,Kafka'dan okunan ┬À wm10-gec030,9023,olay,1,tekrarlar dahil
+11,Rana,watermark ile at─▒lan ┬À wm10-gec030,0,olay,1,%0.00
+11,Rana,say─▒lan olay ┬À wm10-gec030,255,olay,1,3 kapanm─▒┼ş pencere

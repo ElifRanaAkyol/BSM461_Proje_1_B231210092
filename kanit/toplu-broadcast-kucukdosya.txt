@@ -1,0 +1,78 @@
+﻿ham satır: 3,000,000   (8.5 s)
+
+Kirli veri sayımı (alan · eksik · boş):
+  olay_zamani  eksik      0   boş      0
+  siparis_id   eksik    509   boş    514
+  magaza_id    eksik    504   boş    456
+  urun_id      eksik    477   boş    509
+  adet         eksik    548   boş    533
+  birim_fiyat  eksik    471   boş    484
+  tur          eksik    482   boş    485
+  tekrar eden olay (birebir aynı satır): 5,911
+
+temiz: 2,990,103 · karantina: 3,986 · fiyatı düzeltilen: 952 · atılan tekrar: 5,911
+
+Parquet (zstd) yazıldı: s3a://islenmis/satis/ · 29.8 s · 112 dosya · toplam 37.7 MB · ortalama 0.34 MB
+Parquet'ten bir sayım (iade) süresi: 1.75 s
+Delta tablosu yazıldı: s3a://tablolar/satis · 24.4 s
+
+Plan kaydedildi: kanit/explain-1.txt   (Soru 2: 2 Exchange (shuffle) · 1 BroadcastExchange)
+İpucu: planın 'BroadcastHashJoin' mi 'SortMergeJoin' mi kullandığına ve PushedFilters / ReadSchema satırlarına bakın.
+
+Süreler (join=broadcast, 3 tekrar):
+  Soru 1 (ürün özeti)          ortalama 1.71 s   (2.81, 1.25, 1.07)
+  Soru 2 (günlük ciro)         ortalama 1.59 s   (1.69, 1.54, 1.55)
+
+R için yazıldı: analiz/veri/soru1_urun.csv (500) · soru1_kategori.csv (8) · soru2_gunluk.csv (280) · stok_son.csv (500)
+
+En çok satan 5 ürün:
++-------+----------+--------+------------+---------+-------------+------------+----------+------------+
+|urun_id|kategori  |marka   |satilan_adet|iade_adet|net_ciro     |maliyet     |iade_orani|brut_kar    |
++-------+----------+--------+------------+---------+-------------+------------+----------+------------+
+|1      |oyuncak   |marka-31|1991065     |87903    |72129839.80  |47103259.50 |0.0441    |25026580.30 |
+|2      |elektronik|marka-01|854524      |37926    |775016829.84 |500125445.10|0.0444    |274891384.74|
+|3      |oyuncak   |marka-40|526942      |23081    |1029322521.07|560424435.86|0.0438    |468898085.21|
+|4      |spor      |marka-30|369346      |16838    |693115329.92 |485029857.52|0.0456    |208085472.40|
+|5      |gıda      |marka-12|284422      |12656    |627233210.34 |466720057.76|0.0445    |160513152.58|
++-------+----------+--------+------------+---------+-------------+------------+----------+------------+
+only showing top 5 rows
+
+En çok iade edilen 5 ürün (adet):
++-------+----------+--------+------------+---------+-------------+------------+----------+------------+
+|urun_id|kategori  |marka   |satilan_adet|iade_adet|net_ciro     |maliyet     |iade_orani|brut_kar    |
++-------+----------+--------+------------+---------+-------------+------------+----------+------------+
+|1      |oyuncak   |marka-31|1991065     |87903    |72129839.80  |47103259.50 |0.0441    |25026580.30 |
+|2      |elektronik|marka-01|854524      |37926    |775016829.84 |500125445.10|0.0444    |274891384.74|
+|3      |oyuncak   |marka-40|526942      |23081    |1029322521.07|560424435.86|0.0438    |468898085.21|
+|4      |spor      |marka-30|369346      |16838    |693115329.92 |485029857.52|0.0456    |208085472.40|
+|5      |gıda      |marka-12|284422      |12656    |627233210.34 |466720057.76|0.0445    |160513152.58|
++-------+----------+--------+------------+---------+-------------+------------+----------+------------+
+only showing top 5 rows
+
+Kategori bazında:
++----------+------------+---------+-------------+------------+----------+
+|kategori  |satilan_adet|iade_adet|net_ciro     |brut_kar    |iade_orani|
++----------+------------+---------+-------------+------------+----------+
+|spor      |1046883     |46907    |1762733847.97|661913230.28|0.0448    |
+|elektronik|1420921     |62430    |1529275666.21|586053491.29|0.0439    |
+|oyuncak   |2810585     |124254   |1487920558.60|650544480.22|0.0442    |
+|gıda      |659053      |29180    |1175014378.30|346093454.23|0.0443    |
+|kozmetik  |511178      |22673    |764589101.49 |229486283.64|0.0444    |
+|ev        |558115      |24463    |740613822.91 |286961535.18|0.0438    |
+|kırtasiye |533686      |23540    |694660444.89 |269785377.30|0.0441    |
+|giyim     |534232      |23768    |668528256.63 |245245869.96|0.0445    |
++----------+------------+---------+-------------+------------+----------+
+
+
+== kanit/olcumler.csv'ye eklenecek satırlar ==
+8,Sude,eksik alanlı kayıt,2991,kayıt,1,alan JSON'da hiç yok
+8,Sude,boş değerli kayıt,2981,kayıt,1,alan null
+8,Sude,tekrar eden olay,5911,olay,1,birebir aynı satır
+8,Sude,karantinaya alınan kayıt,3986,kayıt,1,zorunlu alan eksik/boş
+8,Sude,fiyatı düzeltilen kayıt,952,kayıt,1,aynı ürünün fiyatından
+8,Sude,temiz kayıt,2990103,kayıt,1,ham 3000000
+8,Sude,Spark Parquet dosya sayısı · birleştirilmemiş,112,dosya,1,tarih=… bölümlü · zstd
+8,Sude,Spark Parquet ortalama dosya boyutu · birleştirilmemiş,0.34,MB,1,küçük dosya kontrolü
+8,Sude,Parquet okuma (iade sayımı) · birleştirilmemiş,1.75,s,1,112 dosya
+8,Sude,Soru 1 (ürün özeti) süresi · join=broadcast,1.71,s,3,noop yazma · ilk çalıştırma dahil
+8,Sude,Soru 2 (günlük ciro) süresi · join=broadcast,1.59,s,3,noop yazma · ilk çalıştırma dahil

@@ -1,0 +1,6 @@
+satislar-wm10-tekrarli:0:16423
+satislar-wm10-tekrarli:1:42827
+satislar-wm10-tekrarli:2:11058
+satislar-wm10-tekrarli:3:22164
+satislar-wm10-tekrarli:4:32256
+satislar-wm10-tekrarli:5:55633

@@ -1,0 +1,14 @@
+→ Kafka 'satislar' · acks=all · idempotent=açık
+→ Kafka 'satislar' konusuna saniyede ~3500 olay · geç oranı 0.15 (en fazla 10 dk) · Ctrl+C ile dur
+  35.000 olay gönderildi
+  70.000 olay gönderildi
+  105.000 olay gönderildi
+  140.000 olay gönderildi
+  175.000 olay gönderildi
+  210.000 olay gönderildi
+  245.000 olay gönderildi
+  280.000 olay gönderildi
+  315.000 olay gönderildi
+  350.000 olay gönderildi
+  385.000 olay gönderildi
+✓ toplam 420.000 olay
